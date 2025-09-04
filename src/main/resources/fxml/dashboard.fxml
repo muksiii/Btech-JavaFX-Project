@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="dashboardContainer" styleClass="dashboard-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.localservicefinder.controllers.DashboardController">
+
+    <!-- Top Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: white; -fx-padding: 15 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <children>
+                <Label text="Local Service Finder" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+
+                <!-- Spacer -->
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Header Actions -->
+                <HBox spacing="15" alignment="CENTER_RIGHT">
+                    <children>
+                        <Button text="🔔" style="-fx-background-color: transparent; -fx-font-size: 16px; -fx-cursor: hand;"/>
+                        <Separator orientation="VERTICAL"/>
+                        <Label fx:id="welcomeLabel" text="Welcome, User!" style="-fx-font-size: 14px; -fx-text-fill: #333;"/>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Left Sidebar -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="250" spacing="0">
+            <children>
+                <!-- Sidebar Header -->
+                <Label text="Navigation" styleClass="sidebar-title"/>
+
+                <!-- Navigation Menu -->
+                <VBox spacing="0">
+                    <children>
+                        <Button fx:id="navHome" text="🏠 Dashboard" styleClass="nav-button" onAction="#handleHomeNav"/>
+                        <Button fx:id="navServices" text="🛠️ Services" styleClass="nav-button" onAction="#handleServicesNav"/>
+                        <Button fx:id="navProviders" text="👥 Providers" styleClass="nav-button" onAction="#handleProvidersNav"/>
+                        <Button fx:id="navBookings" text="📅 Bookings" styleClass="nav-button" onAction="#handleBookingsNav"/>
+                        <Button fx:id="navProfile" text="⚙️ Profile" styleClass="nav-button" onAction="#handleProfileNav"/>
+                    </children>
+                </VBox>
+
+                <!-- Spacer -->
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <!-- Logout Button -->
+                <VBox spacing="0">
+                    <children>
+                        <Separator/>
+                        <Button fx:id="navLogout" text="🚪 Logout" styleClass="nav-button" onAction="#handleLogout"
+                                style="-fx-text-fill: #e74c3c;"/>
+                    </children>
+                </VBox>
+            </children>
+            <padding>
+                <Insets bottom="20" left="0" right="0" top="0"/>
+            </padding>
+        </VBox>
+    </left>
+
+    <!-- Main Content Area -->
+    <center>
+        <VBox fx:id="contentArea" styleClass="content-area" spacing="0">
+            <children>
+                <!-- Page Header -->
+                <VBox spacing="10">
+                    <children>
+                        <Label fx:id="pageTitle" text="Dashboard" styleClass="page-title"/>
+                        <Label text="Manage your services and bookings" styleClass="page-subtitle"/>
+                        <Separator/>
+                    </children>
+                </VBox>
+
+                <!-- Dynamic Content Area -->
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-padding: 20 0 0 0;">
+                    <content>
+                        <VBox fx:id="mainContent" spacing="20">
+                            <!-- Content will be loaded dynamically -->
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+            <padding>
+                <Insets bottom="30" left="30" right="30" top="30"/>
+            </padding>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox styleClass="dashboard-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.localservicefinder.controllers.SearchFilterController" spacing="0">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" style="-fx-background-color: -surface; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 0, 2, 0, 2);">
+        <children>
+            <VBox alignment="CENTER_LEFT" spacing="4">
+                <Label text="Find Services" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -text-primary;"/>
+                <Label text="Discover and book local services" style="-fx-text-fill: -text-secondary; -fx-font-size: 14px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Save Search" styleClass="secondary-button" onAction="#handleSaveSearch">
+                    <graphic>
+                        <FontAwesomeIconView glyph="BOOKMARK" size="16"/>
+                    </graphic>
+                </Button>
+                <Button text="Advanced Filters" styleClass="primary-button" onAction="#handleAdvancedSearch">
+                    <graphic>
+                        <FontAwesomeIconView glyph="SLIDERS" size="16"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </children>
+    </HBox>
+
+    <!-- Main Content -->
+    <HBox VBox.vgrow="ALWAYS" spacing="0">
+        <!-- Filter Sidebar -->
+        <VBox styleClass="filter-section" prefWidth="320" spacing="20">
+            <VBox spacing="16">
+                <Label text="Search" styleClass="section-title"/>
+                <HBox styleClass="search-container" spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="Search services..." styleClass="search-field" HBox.hgrow="ALWAYS"/>
+                    <Button styleClass="search-button" onAction="#handleSearch">
+                        <graphic>
+                            <FontAwesomeIconView glyph="SEARCH" size="16"/>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="16">
+                <Label text="Filters" styleClass="section-title"/>
+
+                <!-- Category -->
+                <VBox spacing="8">
+                    <Label text="Category" style="-fx-text-fill: -text-secondary; -fx-font-weight: 500;"/>
+                    <ComboBox fx:id="categoryFilter" styleClass="custom-combo-box" />
+                </VBox>
+
+                <!-- Location -->
+                <VBox spacing="8">
+                    <Label text="Location" style="-fx-text-fill: -text-secondary; -fx-font-weight: 500;"/>
+                    <ComboBox fx:id="locationFilter" styleClass="custom-combo-box" promptText="Select location"/>
+                </VBox>
+
+                <!-- Price Range -->
+                <VBox spacing="8">
+                    <Label text="Price Range" style="-fx-text-fill: -text-secondary; -fx-font-weight: 500;"/>
+                    <ComboBox fx:id="priceRangeFilter" styleClass="custom-combo-box" promptText="Select price range"/>
+                    <VBox spacing="8">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Max Price:" style="-fx-text-fill: -text-secondary;"/>
+                            <Label fx:id="priceRangeLabel" text="$500" style="-fx-text-fill: -primary; -fx-font-weight: 600;"/>
+                        </HBox>
+                        <Slider fx:id="priceSlider" min="0" max="1000" value="500" blockIncrement="50" majorTickUnit="100" showTickLabels="true" showTickMarks="true"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Rating -->
+                <VBox spacing="8">
+                    <Label text="Minimum Rating" style="-fx-text-fill: -text-secondary; -fx-font-weight: 500;"/>
+                    <ComboBox fx:id="ratingFilter" styleClass="custom-combo-box" promptText="Select minimum rating"/>
+                </VBox>
+
+                <!-- Features -->
+                <VBox spacing="8">
+                    <Label text="Special Features" style="-fx-text-fill: -text-secondary; -fx-font-weight: 500;"/>
+                    <VBox spacing="8">
+                        <CheckBox fx:id="instantBookingCheck" text=" Instant Booking" styleClass="feature-checkbox">
+                            <graphic>
+                                <FontAwesomeIconView glyph="BOLT" size="14"/>
+                            </graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="verifiedProviderCheck" text=" Verified Providers" styleClass="feature-checkbox">
+                            <graphic>
+                                <FontAwesomeIconView glyph="CHECK_CIRCLE" size="14"/>
+                            </graphic>
+                        </CheckBox>
+                        <CheckBox fx:id="emergencyServiceCheck" text=" Emergency Service" styleClass="feature-checkbox">
+                            <graphic>
+                                <FontAwesomeIconView glyph="AMBULANCE" size="14"/>
+                            </graphic>
+                        </CheckBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <VBox spacing="8" style="-fx-padding: 8 0 0 0;">
+                    <Button text="Apply Filters" onAction="#handleSearch" styleClass="primary-button" HBox.hgrow="ALWAYS"/>
+                    <Button text="Reset All" onAction="#handleReset" styleClass="secondary-button" HBox.hgrow="ALWAYS"/>
+                </VBox>
+            </VBox>
+        </VBox>
+
+        <!-- Results Section -->
+        <VBox spacing="0" HBox.hgrow="ALWAYS">
+            <!-- Results Header -->
+            <HBox style="-fx-background-color: -surface; -fx-padding: 16 24; -fx-border-color: -border; -fx-border-width: 0 0 1 0;"
+                  alignment="CENTER_LEFT" spacing="16">
+                <Label fx:id="resultsCountLabel" text="Loading services..." style="-fx-font-size: 14px; -fx-text-fill: -text-secondary;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Sort Options -->
+                <HBox spacing="8" alignment="CENTER_RIGHT">
+                    <Label text="Sort by:" style="-fx-text-fill: -text-secondary;"/>
+                    <ComboBox styleClass="custom-combo-box" prefWidth="180">
+                        <items>
+                            <String fx:value="Best Match"/>
+                            <String fx:value="Price: Low to High"/>
+                            <String fx:value="Price: High to Low"/>
+                            <String fx:value="Rating: High to Low"/>
+                            <String fx:value="Distance"/>
+                        </items>
+                        <value>
+                            <String fx:value="Best Match"/>
+                        </value>
+                    </ComboBox>
+                </HBox>
+            </HBox>
+
+            <!-- Results Grid -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: -background;">
+                <content>
+                    <VBox fx:id="searchResultsContainer" spacing="16" style="-fx-padding: 24;">
+                        <!-- Results will be populated here -->
+                        <Label text="No services found. Try adjusting your filters."
+                               style="-fx-text-fill: -text-secondary; -fx-font-style: italic; -fx-padding: 40 0;"
+                               alignment="CENTER" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </HBox>
+</VBox>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.localservicefinder.controllers.ServiceDetailsController">
+    <content>
+        <VBox fx:id="serviceDetailsContainer" spacing="0">
+            <children>
+                <!-- Header Section -->
+                <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: white; -fx-padding: 20 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                    <children>
+                        <Button text="← Back to Dashboard" onAction="#handleBackToDashboard"
+                                style="-fx-background-color: transparent; -fx-text-fill: #667eea; -fx-cursor: hand; -fx-font-weight: bold;"/>
+
+                        <!-- Spacer -->
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label text="Service Details" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                    </children>
+                </HBox>
+
+                <!-- Main Content -->
+                <HBox spacing="30" style="-fx-padding: 30;">
+                    <children>
+                        <!-- Left Column - Service Info -->
+                        <VBox spacing="25" HBox.hgrow="ALWAYS">
+                            <children>
+                                <!-- Service Header -->
+                                <VBox spacing="15" styleClass="content-area">
+                                    <children>
+                                        <Label fx:id="serviceNameLabel" text="Professional House Cleaning" styleClass="page-title"/>
+                                        <HBox spacing="20" alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label fx:id="servicePriceLabel" text="Starting from $75" styleClass="service-price" style="-fx-font-size: 18px;"/>
+                                                <Separator orientation="VERTICAL"/>
+                                                <Label fx:id="serviceRatingLabel" text="★★★★★ 4.8 (128 reviews)" styleClass="service-rating"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Provider Info -->
+                                <VBox spacing="15" styleClass="content-area">
+                                    <children>
+                                        <Label text="Service Provider" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                                        <HBox spacing="15" alignment="CENTER_LEFT">
+                                            <children>
+                                                <VBox spacing="5">
+                                                    <children>
+                                                        <Label fx:id="providerNameLabel" text="Clean Masters" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                                        <Label fx:id="providerLocationLabel" text="📍 Downtown Area, 2.3 miles away" style="-fx-text-fill: #666;"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Spacer -->
+                                                <Region HBox.hgrow="ALWAYS"/>
+
+                                                <Button fx:id="contactProviderButton" text="Contact Provider" styleClass="secondary-button" onAction="#handleContactProvider"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Description -->
+                                <VBox spacing="15" styleClass="content-area">
+                                    <children>
+                                        <Label text="About This Service" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                                        <Label fx:id="serviceDescriptionLabel" wrapText="true"
+                                               text="Professional house cleaning service including dusting, vacuuming, mopping, bathroom and kitchen cleaning."
+                                               style="-fx-text-fill: #666; -fx-font-size: 14px; -fx-line-spacing: 2px;"/>
+                                    </children>
+                                </VBox>
+
+                                <!-- Service Gallery -->
+                                <VBox spacing="15" styleClass="content-area">
+                                    <children>
+                                        <Label text="Service Gallery" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                                        <VBox fx:id="galleryContainer" spacing="10">
+                                            <!-- Images will be loaded dynamically -->
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Reviews Section -->
+                                <VBox spacing="15" styleClass="content-area">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="15">
+                                            <children>
+                                                <Label text="Customer Reviews" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                                                <Label text="(128 reviews)" style="-fx-text-fill: #666;"/>
+                                            </children>
+                                        </HBox>
+
+                                        <VBox fx:id="reviewsContainer" spacing="15">
+                                            <!-- Reviews will be loaded dynamically -->
+                                        </VBox>
+
+                                        <Button text="View All Reviews" styleClass="secondary-button" style="-fx-pref-width: 200;"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Right Column - Booking Panel -->
+                        <VBox spacing="20" prefWidth="350" style="-fx-min-width: 350;">
+                            <children>
+                                <!-- Booking Card -->
+                                <VBox spacing="20" styleClass="service-card" style="-fx-padding: 25;">
+                                    <children>
+                                        <Label text="Book This Service" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+                                        <!-- Service Package Selection -->
+                                        <VBox spacing="10">
+                                            <children>
+                                                <Label text="Choose Package" styleClass="form-label"/>
+                                                <ComboBox fx:id="servicePackageCombo" prefWidth="300" styleClass="custom-text-field" style="-fx-pref-height: 45;"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Special Requests -->
+                                        <VBox spacing="10">
+                                            <children>
+                                                <Label text="Special Requests (Optional)" styleClass="form-label"/>
+                                                <TextArea fx:id="specialRequestsArea" prefRowCount="3" promptText="Any special instructions..."
+                                                          style="-fx-background-color: #f8f9fa; -fx-border-color: #e9ecef; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Book Now Button -->
+                                        <Button fx:id="bookNowButton" text="Book Now" styleClass="primary-button" onAction="#handleBookNow"
+                                                style="-fx-pref-width: 300; -fx-pref-height: 50; -fx-font-size: 16px;"/>
+
+                                        <!-- Guarantee -->
+                                        <VBox spacing="8" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 15;">
+                                            <children>
+                                                <Label text="✓ 100% Satisfaction Guarantee" style="-fx-text-fill: #28a745; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                                                <Label text="✓ Licensed &amp; Insured" style="-fx-text-fill: #28a745; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                                                <Label text="✓ Free Cancellation" style="-fx-text-fill: #28a745; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Quick Stats -->
+                                <VBox spacing="15" styleClass="service-card" style="-fx-padding: 20;">
+                                    <children>
+                                        <Label text="Service Stats" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+                                        <HBox alignment="CENTER_LEFT" spacing="15">
+                                            <children>
+                                                <VBox alignment="CENTER" spacing="5">
+                                                    <children>
+                                                        <Label text="342" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+                                                        <Label text="Jobs Done" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <Separator orientation="VERTICAL"/>
+
+                                                <VBox alignment="CENTER" spacing="5">
+                                                    <children>
+                                                        <Label text="98%" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #28a745;"/>
+                                                        <Label text="Success Rate" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <Separator orientation="VERTICAL"/>
+
+                                                <VBox alignment="CENTER" spacing="5">
+                                                    <children>
+                                                        <Label text="2hrs" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #ff9800;"/>
+                                                        <Label text="Avg Time" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

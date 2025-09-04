@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="javafx-swt">
+    <CLASSES>
+      <root url="jar://D:/Downloads/Cjavafx-sdk-21/javafx-sdk-21.0.8/lib/javafx-swt.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

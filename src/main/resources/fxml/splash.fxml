@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.ProgressIndicator?>
+
+<VBox fx:id="rootNode" alignment="CENTER" spacing="20" styleClass="splash-root" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.localservicefinder.controllers.SplashController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- App Title -->
+    <Text fx:id="title" text="Local Service Finder" styleClass="title"/>
+
+    <!-- Tagline -->
+    <Text fx:id="tagline" text="Connecting You to Local Services" styleClass="tagline"/>
+
+    <!-- Progress Indicator -->
+    <ProgressIndicator fx:id="progressIndicator" styleClass="progress-indicator" progress="-1"/>
+</VBox>
